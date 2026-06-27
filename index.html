@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>战略型首席执行官 | 个人履历</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;background:#0d0d1a;color:#c8c8d4;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#d4a853;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.gold{color:#d4a853}
+.accent-line{width:60px;height:3px;background:#d4a853;margin:16px 0;border:none}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,26,0.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,168,83,0.12);padding:12px 0}
+.nav .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.nav-logo{font-weight:900;font-size:18px;color:#d4a853;letter-spacing:1px}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#999;font-size:12px;font-weight:600;transition:color 0.2s;letter-spacing:1px}
+.nav-links a:hover{color:#d4a853}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 0 60px}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,0.06) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,0.04) 0%,transparent 70%);pointer-events:none}
+.hero .container{position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:6px 18px;border:1px solid rgba(212,168,83,0.3);border-radius:30px;font-size:13px;color:#d4a853;letter-spacing:2px;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1.2;margin-bottom:10px;color:#fff}
+.hero h1 .highlight{background:linear-gradient(135deg,#d4a853,#f0d78c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{font-size:clamp(16px,2.3vw,20px);color:#888;margin-bottom:16px;max-width:650px}
+.hero .tagline{font-size:14px;color:#666;margin-bottom:28px;max-width:600px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:32px}
+.hero-stat{text-align:center}
+.hero-stat .number{font-size:clamp(30px,5vw,48px);font-weight:900;color:#d4a853;line-height:1}
+.hero-stat .label{font-size:13px;color:#777;margin-top:4px}
+.hero-contact{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.hero-contact span{font-size:14px;color:#777}
+.hero-contact span strong{color:#ccc;margin-right:4px}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;animation:bounceDown 2s infinite}
+.scroll-hint span{display:block;color:#555;font-size:12px;letter-spacing:2px}
+.scroll-hint .arrow{font-size:20px;color:#d4a853;margin-top:4px}
+@keyframes bounceDown{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* Sections */
+.section{padding:80px 0}
+.section-header{text-align:center;margin-bottom:56px}
+.section-header .section-tag{font-size:12px;color:#d4a853;letter-spacing:3px;margin-bottom:8px}
+.section-header h2{font-size:clamp(24px,4vw,34px);font-weight:900;color:#fff;margin-bottom:10px}
+.section-header p{color:#777;max-width:500px;margin:0 auto}
+
+/* Self Intro */
+.intro-block{max-width:850px;margin:0 auto}
+.intro-block p{color:#aaa;font-size:15px;line-height:1.9;margin-bottom:16px;text-align:justify}
+.intro-block p .hl{color:#d4a853;font-weight:600}
+
+/* Data Dashboard */
+.data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:18px}
+.data-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:26px 16px;text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+.data-card:hover{border-color:rgba(212,168,83,0.3);transform:translateY(-3px)}
+.data-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d4a853,transparent);opacity:0;transition:opacity 0.3s}
+.data-card:hover::before{opacity:1}
+.data-card .data-num{font-size:34px;font-weight:900;color:#d4a853;line-height:1.1}
+.data-card .data-unit{font-size:15px;color:#b8943a;font-weight:600}
+.data-card .data-label{font-size:12px;color:#777;margin-top:6px}
+
+/* Capability Grid */
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.cap-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:30px 26px;transition:all 0.3s}
+.cap-card:hover{border-color:rgba(212,168,83,0.25);background:rgba(255,255,255,0.04)}
+.cap-card .cap-icon{font-size:30px;margin-bottom:14px}
+.cap-card h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:12px}
+.cap-card ul{list-style:none;padding:0}
+.cap-card li{font-size:13px;color:#999;padding:4px 0;padding-left:14px;position:relative}
+.cap-card li::before{content:'';position:absolute;left:0;top:11px;width:4px;height:4px;background:#d4a853;border-radius:50%}
+
+/* Timeline */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(212,168,83,0.4),rgba(212,168,83,0.04))}
+.timeline-item{position:relative;margin-bottom:44px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:#d4a853;box-shadow:0 0 18px rgba(212,168,83,0.4);z-index:1}
+.timeline-period{font-size:12px;color:#d4a853;font-weight:700;letter-spacing:1px;margin-bottom:2px}
+.timeline-role{font-size:21px;font-weight:900;color:#fff;margin-bottom:4px}
+.timeline-company{font-size:14px;color:#999;margin-bottom:10px}
+.timeline-body{color:#aaa;font-size:14px;line-height:1.8}
+.timeline-body .tl-summary{color:#bbb;font-weight:600;margin-bottom:8px}
+.timeline-body ul{list-style:none;padding:0}
+.timeline-body li{margin-bottom:5px;padding-left:14px;position:relative}
+.timeline-body li::before{content:'▸';position:absolute;left:0;color:#d4a853;font-size:9px;top:4px}
+.timeline-body .kpi-row{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.timeline-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{padding:3px 10px;border-radius:18px;font-size:11px;font-weight:600;background:rgba(212,168,83,0.1);color:#d4a853;border:1px solid rgba(212,168,83,0.2)}
+.tag.kpi{background:rgba(212,168,83,0.18);font-size:13px;padding:4px 12px}
+
+/* Projects */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.project-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:26px;transition:all 0.3s}
+.project-card:hover{border-color:rgba(212,168,83,0.25);transform:translateY(-3px)}
+.project-card .project-icon{font-size:34px;margin-bottom:10px}
+.project-card h4{font-size:16px;font-weight:800;color:#fff;margin-bottom:6px}
+.project-card p{font-size:13px;color:#999;line-height:1.6}
+.project-card .project-award{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;background:rgba(212,168,83,0.15);color:#d4a853}
+
+/* Honors */
+.honor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.honor-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:22px;text-align:center;transition:all 0.3s}
+.honor-card:hover{border-color:rgba(212,168,83,0.2)}
+.honor-card .honor-icon{font-size:26px;margin-bottom:8px}
+.honor-card .honor-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.honor-card .honor-desc{font-size:12px;color:#888}
+
+/* Contact */
+.contact-section{background:rgba(255,255,255,0.02);border-top:1px solid rgba(212,168,83,0.1);border-bottom:1px solid rgba(212,168,83,0.1)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center}
+.contact-item{padding:18px}
+.contact-item .c-icon{font-size:26px;margin-bottom:8px}
+.contact-item .c-label{font-size:11px;color:#777;letter-spacing:1px;margin-bottom:4px}
+.contact-item .c-value{font-size:17px;font-weight:700;color:#fff}
+.contact-item .c-value a{color:#d4a853}
+.footer{text-align:center;padding:22px;color:#555;font-size:12px;letter-spacing:1px}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(36px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-stats{gap:20px}
+  .data-grid{grid-template-columns:repeat(3,1fr)}
+  .cap-grid{grid-template-columns:1fr}
+  .timeline{padding-left:28px}
+  .timeline-dot{left:-22px}
+}
+@media(max-width:480px){
+  .hero-stats{gap:14px}
+  .hero-stat .number{font-size:26px}
+  .data-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-contact{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-logo">Devin</div>
+    <div class="nav-links">
+      <a href="#hero">首页</a><a href="#intro">关于</a><a href="#data">业绩</a>
+      <a href="#career">经历</a><a href="#projects">项目</a><a href="#honors">荣誉</a><a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-badge">STRATEGIC CEO · 17 YEARS</div>
+    <h1>战略型<span class="highlight">首席执行官</span></h1>
+    <div class="subtitle">17年工程实体产业 · 8年全职高层管理 · 中建/中石油/上市民企</div>
+    <div class="tagline">从一线技术实操到企业顶层经营——技术基底扎实，经营视野全面</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="number"><span class="count-up" data-target="17">0</span></div><div class="label">年产业积淀</div></div>
+      <div class="hero-stat"><div class="number"><span class="count-up" data-target="6.4">0</span><span style="font-size:18px;color:#b8943a">亿</span></div><div class="label">年营业额峰值</div></div>
+      <div class="hero-stat"><div class="number"><span class="count-up" data-target="430">0</span><span style="font-size:18px;color:#b8943a">%</span></div><div class="label">营收增长率</div></div>
+    </div>
+    <div class="hero-contact">
+      <span><strong>📞</strong> 13550208018</span>
+      <span><strong>📧</strong> 69830180@qq.com</span>
+      <span><strong>💬</strong> 微信：Devin3960</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <span class="tag" style="font-size:13px;padding:5px 14px">🎯 总裁 / 总经理 / CEO</span>
+      <span class="tag" style="font-size:13px;padding:5px 14px">💰 25-40K</span>
+      <span class="tag" style="font-size:13px;padding:5px 14px">📍 成都</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>向下滚动</span><div class="arrow">⌄</div></div>
+</section>
+
+<!-- Self-Intro -->
+<section class="section" id="intro" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">ABOUT</div>
+      <h2>关于我</h2>
+    </div>
+    <div class="intro-block fade-up">
+      <p>17年工程实体产业从业积淀、<span class="hl">8年全职高层管理经验</span>，先后任职于大型央国企、上市企业及规模民营公司，历任总经理等核心管理岗位。长期深耕工程建设、生态环保、先进制造、新能源等主流实体赛道，具备<span class="hl">系统化战略统筹、企业治理、资源整合与经营操盘能力</span>，可快速适配多行业中高层管理岗位。</p>
+      <p>具备从一线技术实操、全周期项目管理到企业顶层经营的<span class="hl">完整成长体系</span>。精通现场施工管控、招投标运作、成本风控与供应链统筹全业务链条，深谙行业运行规则与经营痛点；擅长组织搭建、团队治理与战略落地，能够以全局视角统筹生产、经营与管理，实现企业精细化、可持续运营。</p>
+      <p>具备成熟的企业变革与体系化建设能力，主导完成企业从零到一的制度搭建、流程重塑与组织升级，深度参与<span class="hl">新三板规范化改制与资本化运营</span>。职业生涯服务于中建三局、中石油等头部央企平台，参与多项国家级重点工程项目建设，拥有<span class="hl">多项国家发明专利</span>，跨界学习与产业适配能力突出。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Data Dashboard -->
+<section class="section" id="data">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">KEY METRICS</div>
+      <h2>核心业绩数据</h2>
+      <p>所有数据均可验证</p>
+    </div>
+    <div class="data-grid">
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="430">0</span><span class="data-unit">%</span></div><div class="data-label">盛邦建设营收增长<br><span style="color:#888">1.2亿 → 6.4亿</span></div></div>
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="70">0</span><span class="data-unit">%+</span></div><div class="data-label">蓉舜环境业绩增长<br><span style="color:#888">营收与净利润双增</span></div></div>
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="6.4">0</span><span class="data-unit">亿</span></div><div class="data-label">年营业额峰值<br><span style="color:#888">规模化发展</span></div></div>
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="1.5">0</span><span class="data-unit">亿</span></div><div class="data-label">外地市场开拓<br><span style="color:#888">重庆+西安从零起步</span></div></div>
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="60">0</span><span class="data-unit">%</span></div><div class="data-label">估值提升<br><span style="color:#888">新三板挂牌后一年内</span></div></div>
+      <div class="data-card fade-up"><div class="data-num"><span class="count-up" data-target="15">0</span><span class="data-unit">%</span></div><div class="data-label">工期缩短<br><span style="color:#888">精细化运营成果</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Career Timeline -->
+<section class="section" id="career">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">CAREER</div>
+      <h2>职业历程</h2>
+      <p>从施工员到CEO，每一步都踩在实地上</p>
+    </div>
+    <div class="timeline">
+
+      <!-- 蓉舜环境 -->
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2024.02 - 2026.06</div>
+        <div class="timeline-role">总裁 / 总经理 / CEO</div>
+        <div class="timeline-company">四川蓉舜环境工程有限公司</div>
+        <div class="timeline-body">
+          <div class="tl-summary">技术驱动型环保综合服务企业，聚焦固废处理、水处理、大气治理及生态修复，深耕石油石化与工业环保赛道。</div>
+          <div class="kpi-row"><span class="tag kpi">📈 营收+70%</span><span class="tag kpi">📈 净利润+70%</span><span class="tag kpi">⏱ 工期-15%</span><span class="tag kpi">💰 采购成本-8%</span></div>
+          <ul>
+            <li><strong>战略重塑：</strong>将公司重新定位为"技术驱动型环保解决方案与运营服务商"，开辟工业水处理、土壤修复、废气治理三大新增长曲线</li>
+            <li><strong>经营突破：</strong>深化中石油、中石化战略合作，存量订单稳步增长；新增多项标杆示范项目，构建多元互补业务体系</li>
+            <li><strong>运营改革：</strong>重构工程、招采、财务一体化协同体系，建立集中采购平台，推行项目制核算与项目经理终身责任制</li>
+            <li><strong>组织建设：</strong>搭建专业化管理团队与人才梯队，核心人才流失率大幅降低；与西南石油大学建立联合实验室，专利申报量同比增长200%</li>
+          </ul>
+          <div class="timeline-tags"><span class="tag">战略重塑</span><span class="tag">业绩70%+</span><span class="tag">组织变革</span><span class="tag">产学研合作</span><span class="tag">ESG绿色理念</span></div>
+        </div>
+      </div>
+
+      <!-- 盛邦建设 -->
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2015.05 - 2024.02</div>
+        <div class="timeline-role">合约部长 → 商务部长 → 成本副总/董事 → 总经理/董事</div>
+        <div class="timeline-company">四川盛邦建设工程有限公司</div>
+        <div class="timeline-body">
+          <div class="tl-summary">九年四阶段晋升，伴随企业全周期成长，从区域工程企业成长为规模化公众公司。</div>
+          <div class="kpi-row"><span class="tag kpi">📈 营收1.2亿→6.4亿</span><span class="tag kpi">🏛 新三板挂牌</span><span class="tag kpi">📈 估值+60%</span><span class="tag kpi">🌐 外地市场0→1.5亿</span></div>
+          <ul>
+            <li><strong>资本化运作：</strong>全面牵头新三板挂牌全流程，统筹券商、律所、会计师团队，搭建"三会一层"现代治理架构，挂牌一年内估值提升超60%</li>
+            <li><strong>市场规模扩张：</strong>制定头部客户深耕战略，攻克万科、京东方等标杆客户，战略客户营收占比20%→50%；开拓重庆、西安市场，外地营收三年从零至1.5亿</li>
+            <li><strong>成本体系升级：</strong>构建覆盖全工种全品类的企业成本定额数据库，投标精准度提升30%；建立主材集采体系，创新"商票+保理"供应链金融，延长账期45天</li>
+            <li><strong>数字化改革：</strong>主导ERP系统上线，打通项目预算、招采、合约、支付、结算全链条，实现业财一体化，管理费率降2个百分点</li>
+            <li><strong>技术创新：</strong>以第一发明人获国家级发明专利，累计取得8项自主知识产权，主导获评"国家级高新技术企业"</li>
+          </ul>
+          <div class="timeline-tags"><span class="tag">新三板挂牌</span><span class="tag">430%增长</span><span class="tag">ERP上线</span><span class="tag">高新企业</span><span class="tag">8项知识产权</span></div>
+        </div>
+      </div>
+
+      <!-- 中建深圳装饰 -->
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2014.02 - 2015.05</div>
+        <div class="timeline-role">装修项目经理</div>
+        <div class="timeline-company">中建深圳装饰有限公司</div>
+        <div class="timeline-body">
+          <div class="tl-summary">全权负责19万㎡城市地标综合体精装修工程全周期管理，项目荣获<strong style="color:#d4a853">鲁班奖</strong>。</div>
+          <ul>
+            <li>编制超300页《项目策划书》，搭建现场管理班组，运用BIM技术优化异形结构、中庭吊顶工艺，实现"零碰撞"施工</li>
+            <li>推行样板引路、三级质检体系，严控高难度工艺缺陷，材料损耗率低于行业平均水平30%</li>
+            <li>建立分级安全管控机制，全程零安全事故、零文明施工投诉、交付节点零滞后</li>
+            <li>实施材料精细化管控，精准提料、限额领用，显著降低贵重材料浪费，最大化锁定项目产值与利润率</li>
+          </ul>
+          <div class="timeline-tags"><span class="tag">🏆 鲁班奖</span><span class="tag">BIM深度应用</span><span class="tag">19万㎡综合体</span><span class="tag">零事故交付</span></div>
+        </div>
+      </div>
+
+      <!-- 中石油 / 新疆中油 -->
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2009.07 - 2014.02</div>
+        <div class="timeline-role">施工员 → 技术负责人 → 项目经理</div>
+        <div class="timeline-company">中石油广西石化项目 & 新疆中油建筑安装工程有限责任公司</div>
+        <div class="timeline-body">
+          <div class="tl-summary">五年全程驻场——从一线施工员到全盘项目经理，参与西部首个千万吨级炼油重点能源工程。</div>
+          <ul>
+            <li><strong>施工员阶段：</strong>扎根现场，负责测量放线、技术交底、基础施工把控，严控设备基础精度，统筹多工种交叉作业</li>
+            <li><strong>技术负责人阶段：</strong>攻克催化裂化装置水化热开裂难题，完成1600m³大体积混凝土无缝浇筑；优化基坑加固与降水组合工艺，消除深基坑安全风险；推广装配式施工，效率提升30%</li>
+            <li><strong>项目经理阶段：</strong>统筹5家分包商+30余家供应商，依托"日调度会+资源动态看板"精准调度；严格执行HSE管理体系，连续3年获"金牌项目部"；节约项目综合成本5%，分项验收合格率100%、优良率超95%</li>
+          </ul>
+          <div class="timeline-tags"><span class="tag">千万吨炼油工程</span><span class="tag">标准工法</span><span class="tag">HSE金牌×3</span><span class="tag">成本-5%</span><span class="tag">优良率95%+</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Signature Projects -->
+<section class="section" id="projects" style="background:rgba(255,255,255,0.01)">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">SIGNATURE PROJECTS</div>
+      <h2>标杆项目</h2>
+      <p>以精品工程铸造行业品牌</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-card fade-up">
+        <div class="project-icon">✈️</div>
+        <h4>中航611研发中心</h4>
+        <p>歼20战斗机研发中心。集中公司资源确保完美交付，"地标工程铸造品牌"理念代表作。</p>
+        <span class="project-award">🏆 国家重点工程</span>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-icon">📱</div>
+        <h4>京东方第6代柔性屏生产线</h4>
+        <p>京东方集团核心产线。以卓越交付质量进入其核心供应商体系。</p>
+        <span class="project-award">🏆 战略客户标杆</span>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-icon">🏗️</div>
+        <h4>19万㎡城市地标综合体</h4>
+        <p>高端商业奢华标准精装修。BIM全周期应用、样板引路、三级质检，零事故准时交付。</p>
+        <span class="project-award">🏆 鲁班奖</span>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-icon">🏭</div>
+        <h4>中石油广西千万吨级炼油工程</h4>
+        <p>西部首个千万吨级炼油重点能源工程。5家分包商+30余家供应商精准调度，创最快建设纪录。</p>
+        <span class="project-award">🏆 IPMA国际金奖</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Honors -->
+<section class="section" id="honors">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">HONORS &amp; PATENTS</div>
+      <h2>荣誉 · 专利 · 社会任职</h2>
+    </div>
+    <div class="honor-grid">
+      <div class="honor-card fade-up"><div class="honor-icon">🏛️</div><div class="honor-title">成都市发改委智库成员</div><div class="honor-desc">营商环境观察员 · 顾问专家（2021-2025）</div></div>
+      <div class="honor-card fade-up"><div class="honor-icon">🔬</div><div class="honor-title">国家级高新技术企业</div><div class="honor-desc">主导认定（2018年）</div></div>
+      <div class="honor-card fade-up"><div class="honor-icon">📜</div><div class="honor-title">8项自主知识产权</div><div class="honor-desc">含多项国家发明专利（第一发明人）</div></div>
+      <div class="honor-card fade-up"><div class="honor-icon">🏆</div><div class="honor-title">鲁班奖</div><div class="honor-desc">中国建设工程最高荣誉</div></div>
+      <div class="honor-card fade-up"><div class="honor-icon">🌍</div><div class="honor-title">IPMA国际金奖</div><div class="honor-desc">国际项目管理协会颁发</div></div>
+      <div class="honor-card fade-up"><div class="honor-icon">🛡️</div><div class="honor-title">HSE金牌项目部 ×3年</div><div class="honor-desc">中石油体系安全生产最高荣誉</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">CONTACT</div>
+      <h2>期待深度沟通</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item fade-up"><div class="c-icon">📞</div><div class="c-label">电话</div><div class="c-value"><a href="tel:13550208018">13550208018</a></div></div>
+      <div class="contact-item fade-up"><div class="c-icon">📧</div><div class="c-label">邮箱</div><div class="c-value"><a href="mailto:69830180@qq.com">69830180@qq.com</a></div></div>
+      <div class="contact-item fade-up"><div class="c-icon">💬</div><div class="c-label">微信</div><div class="c-value">Devin3960</div></div>
+      <div class="contact-item fade-up"><div class="c-icon">🎯</div><div class="c-label">求职意向</div><div class="c-value">总裁 / 总经理 / CEO</div></div>
+      <div class="contact-item fade-up"><div class="c-icon">💰</div><div class="c-label">期望薪资</div><div class="c-value">25-40K</div></div>
+      <div class="contact-item fade-up"><div class="c-icon">📍</div><div class="c-label">期望城市</div><div class="c-value">成都</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">© 2025 Devin · 战略型首席执行官 · 17年工程实体产业 · 8年高层管理经验</footer>
+
+<script>
+// Scroll animations
+(function(){
+  var opts={threshold:0.12,rootMargin:'0px 0px -40px 0px'};
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },opts);
+  var els=document.querySelectorAll('.fade-up');
+  for(var i=0;i<els.length;i++){obs.observe(els[i])}
+  var cards=document.querySelectorAll('.data-card,.cap-card,.project-card,.honor-card,.timeline-item');
+  for(var j=0;j<cards.length;j++){cards[j].classList.add('fade-up');obs.observe(cards[j])}
+})();
+
+// Counter animation
+(function(){
+  var counters=document.querySelectorAll('.count-up');
+  var counted={};
+  function animate(el){
+    var target=parseFloat(el.getAttribute('data-target'));
+    if(isNaN(target)) return;
+    var isFloat=target!==Math.floor(target);
+    var duration=2000,start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/duration,1);
+      var eased=1-Math.pow(1-p,3);
+      var cur=target*eased;
+      el.textContent=isFloat?cur.toFixed(1):Math.floor(cur);
+      if(p<1)requestAnimationFrame(step);else el.textContent=isFloat?target.toFixed(1):target;
+    }
+    requestAnimationFrame(step);
+  }
+  var co=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id=e.target.getAttribute('data-target');
+        if(!counted[id]){counted[id]=true;animate(e.target)}
+      }
+    });
+  },{threshold:0.5});
+  for(var i=0;i<counters.length;i++){co.observe(counters[i])}
+})();
+</script>
+</body>
+</html>
